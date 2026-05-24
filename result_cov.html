@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vehicle Plate Category - Result</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0f0; padding: 40px; }
+    .container { background: white; padding: 30px; max-width: 400px; margin: auto; border-radius: 8px; box-shadow: 0 0 10px #ccc; text-align: center; }
+    #result { font-size: 1.3em; font-weight: bold; color: #007a33; margin-top: 20px; }
+    a { display: inline-block; margin-top: 30px; text-decoration: none; color: #007a33; border: 1px solid #007a33; padding: 8px 20px; border-radius: 5px; }
+    a:hover { background: #007a33; color: white; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Vehicle Category Result</h2>
+    <div id="result">Loading...</div>
+    <a href="index.html">Check Another</a>
+  </div>
+
+  <script>
+    // Get URL parameters
+    const params = new URLSearchParams(window.location.search);
+    const plate = params.get('plateColour')?.toLowerCase() || '';
+    const text = params.get('textColour')?.toLowerCase() || '';
+
+    let category = '';
+
+    if (plate === "green" && text === "white") {
+      category = "Electric Private Vehicle";
+    } else if (plate === "yellow" && text === "black") {
+      category = "Taxi/Commercial Vehicle";
+    } else if (plate === "blue" && text === "white") {
+      category = "Foreign Class Vehicle";
+    } else if (plate === "black" && text === "yellow") {
+      category = "Rental Vehicle";
+    } else if (plate === "green" && text === "yellow") {
+      category = "Electric Commercial Vehicle";
+    } else if (plate === "red" && text === "white") {
+      category = "Government Vehicle";
+    } else if (plate === "white" && text === "black") {
+      category = "Private Vehicle";
+    } else {
+      category = "Unknown vehicle class or invalid input.";
+    }
+
+    document.getElementById('result').textContent = category;
+  </script>
+</body>
+</html>

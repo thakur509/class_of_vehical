@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vehicle Plate Category - Input</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0f0; padding: 40px; }
+    .container { background: white; padding: 30px; max-width: 350px; margin: auto; border-radius: 8px; box-shadow: 0 0 10px #ccc; }
+    label { display: block; margin-top: 20px; }
+    select, button { width: 100%; padding: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Select Vehicle Plate & Text Colors</h2>
+    <form action="result_cov.html" method="get">
+      <label for="plateColour">Number Plate Colour:</label>
+      <select id="plateColour" name="plateColour" required>
+        <option value="">--Select Colour--</option>
+        <option value="green">Green</option>
+        <option value="yellow">Yellow</option>
+        <option value="blue">Blue</option>
+        <option value="black">Black</option>
+        <option value="red">Red</option>
+        <option value="white">White</option>
+      </select>
+
+      <label for="textColour">Text Colour on Plate:</label>
+      <select id="textColour" name="textColour" required>
+        <option value="">--Select Colour--</option>
+        <option value="white">White</option>
+        <option value="black">Black</option>
+        <option value="yellow">Yellow</option>
+      </select>
+
+      <button type="submit" style="margin-top: 20px;">Check Category</button>
+    </form>
+  </div>
+</body>
+</html>
